@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💜</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #7b2cbf, #9d4edd);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 360px;
+      animation: fadeIn 1s ease;
+    }
+
+    h1, h2, p {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 28px;
+      margin: 10px;
+      border: none;
+      border-radius: 25px;
+      background: #e0aaff;
+      color: #3c096c;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #c77dff;
+    }
+
+    .letter {
+      width: 160px;
+      height: 110px;
+      margin: 20px auto;
+      background: #fff;
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      animation: bounce 1.5s infinite;
+    }
+
+    .letter::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #f3d9ff;
+      clip-path: polygon(0 0, 50% 50%, 100% 0);
+    }
+
+    .open {
+      animation: openLetter 1s forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes openLetter {
+      to {
+        transform: scale(1.1);
+        background: #f8f0ff;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="container" id="page1">
+    <h1>will you be my valentine??</h1>
+    <button onclick="goYes()">Yes</button>
+    <button onclick="goNo()">No</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="container" id="page2" style="display:none;">
+    <h2>do you wanna open this letter?? </h2>
+    <div class="letter"></div>
+    <button onclick="openLetter()">Yes</button>
+    <button onclick="goNo()">No</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="container" id="page3" style="display:none;">
+    <p>
+      hihi my pretty girll,<br><br>
+      this is our first valentines togetherrr and I wanted to make it special,
+      I can't really script or code but if its for you I try,
+      I love you so much, more than everything and anything and I hope you liked it 
+    </p>
+  </div>
+
+  <!-- NO PAGE -->
+  <div class="container" id="noPage" style="display:none;">
+    <h2>awhh dang it, okay</h2>
+  </div>
+
+  <script>
+    function goYes() {
+      page1.style.display = "none";
+      page2.style.display = "block";
+    }
+
+    function goNo() {
+      page1.style.display = "none";
+      page2.style.display = "none";
+      page3.style.display = "none";
+      noPage.style.display = "block";
+    }
+
+    function openLetter() {
+      document.querySelector(".letter").classList.add("open");
+      setTimeout(() => {
+        page2.style.display = "none";
+        page3.style.display = "block";
+      }, 900);
+    }
+  </script>
+
+</body>
+</html>
